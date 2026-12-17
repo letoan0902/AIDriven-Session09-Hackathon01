@@ -12,7 +12,26 @@ CREATE TABLE stays (
   check_in_date DATE NOT NULL,
   nights INT NOT NULL,
   total_price INT NOT NULL,
-  status VARCHAR(20) NOT NULL DEFAULT 'BOOKED'
+  status VARCHAR(20) NOT NULL DEFAULT 'BOOKED',
+  -- Mo rong cho Van de 2, 3
+  reschedule_count INT NOT NULL DEFAULT 0,
+  total_fee INT NOT NULL DEFAULT 0,
+  discount INT NOT NULL DEFAULT 0,
+  final_amount INT NULL,
+  loyalty_code VARCHAR(20) NULL
+);
+
+-- Lich su doi lich (Van de 2): moi lan doi thanh cong mot dong
+CREATE TABLE reschedule_logs (
+  id BIGINT AUTO_INCREMENT PRIMARY KEY,
+  stay_id BIGINT NOT NULL,
+  old_date DATE NOT NULL,
+  new_date DATE NOT NULL,
+  notice_days INT NOT NULL,
+  fee INT NOT NULL,
+  performed_on DATE NOT NULL,
+  created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  CONSTRAINT fk_reschedule_logs_stay FOREIGN KEY (stay_id) REFERENCES stays(id)
 );
 
 -- Default system date (PAWCARE_TODAY): 2026-12-20
